@@ -41,10 +41,11 @@ cv:
         end_date: Present
         summary: Research on real-time onboard computer vision and autonomous flight perception for public-safety patrol UAVs.
         highlights:
-          - Implemented and benchmarked the onboard perception pipeline (YOLO26n, TrackTrack with Shared-GMC, MobileNetV3-Small BPM, Risk-Priority Scheduler, RTMPose-s, ST-GCN++) on NVIDIA Jetson Orin Nano 8GB as part of a collaborative lab team.
-          - "Reduced top-down pose estimation calls by 73.6% and achieved ~2.03x Jetson throughput in a crowded scene (39 people, 2.07 → 4.21 FPS), with comparable recall (71.3% → 70.5%)."
-          - Assisted with QUAD Q650-V1 / Pixhawk 6X (PX4 Offboard) UAV integration and flight-test validation with Intel RealSense D455 and Livox MID-360 LiDAR.
-          - Investigating occlusion-aware active vision (autonomous viewpoint adjustment and re-observation) and 3D LiDAR/RGB-D perception.
+          - "Implemented the detection, tracking, and pose estimation stages of an onboard perception pipeline (YOLO26n, TrackTrack with Shared-GMC, RTMPose-s, ST-GCN++) on Jetson Orin Nano 8GB."
+          - "Built a multi-source detection dataset (VisDrone, NOMAD, Okutama); on a single 1,800-frame aerial sequence, person AP50 rose from 39.0% to 83.5% and IDF1 from 53.8 to 79.5 over a VisDrone-only baseline."
+          - "Team result: risk-priority scheduling cut pose estimation calls by 73.6% and raised throughput from 2.07 to 4.21 FPS in a 39-person scene (recall 71.3% to 70.5%)."
+          - "Helped integrate a QUAD Q650-V1 with Pixhawk 6X (PX4 Offboard), RealSense D455, and Livox MID-360, and validate flights."
+          - "Currently investigating occlusion-aware active vision and 3D LiDAR/RGB-D perception."
 
     Publications:
       - title: "Lying Persons First: Risk-Priority Selective Pose Estimation for Patrol Drone Videos"
@@ -65,8 +66,8 @@ cv:
         end_date: Present
         highlights:
           - "Reduced multi-object tracking ID switches (974 → 77) and tracking-stage latency (133.89 ms → 45.56 ms) via Shared Global Motion Compensation."
-          - "Cut false lying detections by 50% (84 → 42) compared with full pose estimation."
-          - "Halved median time-to-first-pose (32 → 16 frames) compared with round-robin scheduling in a 138-person multi-stream benchmark."
+          - "Team result: cut false lying detections by 50% (84 → 42) compared with full pose estimation."
+          - "Team result: halved median time-to-first-pose (32 → 16 frames) compared with round-robin scheduling in a 138-person multi-stream benchmark."
           - Validated autonomous flight scenarios (5m/10m hover, lateral shift, return) with PX4 Offboard control and ULog telemetry analysis.
 
     Skills:
