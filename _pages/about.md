@@ -10,7 +10,7 @@ profile:
   image_circular: false
   more_info: >
     <p>Physical AI Lab, SKU</p>
-    <p>Anyang, South Korea</p>
+    <p>Anyang, KR</p>
 
 selected_papers: true
 social: true
@@ -22,9 +22,9 @@ latest_posts:
   enabled: false
 ---
 
-I am an undergraduate researcher in the **Physical AI Lab** at **SKU**, majoring in Computer Engineering.
+I am **Yu Hyeon Song**, an undergraduate researcher in the **Physical AI Lab** at **Sungkyul University (SKU)**, majoring in Computer Engineering.
 
-My research focuses on **on-device real-time computer vision** and **Physical AI** for autonomous robotic systems. Recently, I designed and evaluated an end-to-end onboard perception pipeline for public-safety patrol UAVs (**QUAD Q650-V1**, **Pixhawk 6X / PX4**, **Intel RealSense D455**, **Livox MID-360**, and **NVIDIA Jetson Orin Nano 8GB**), reducing top-down pose estimation calls by **73.6%** and doubling onboard throughput without sacrificing event detection accuracy.
+My research focuses on **on-device real-time computer vision** and **Physical AI** for autonomous robotic systems. As part of a collaborative lab team, I implemented and benchmarked a selective pose-scheduling perception pipeline for public-safety patrol UAVs (**QUAD Q650-V1**, **Pixhawk 6X / PX4**, **Intel RealSense D455**, **Livox MID-360**, and **NVIDIA Jetson Orin Nano 8GB**), reducing top-down pose estimation calls by **73.6%** while observing **2.07 to 4.21 FPS** on the 39-person scene, **5.55 to 5.75 FPS** on the 7-person scene, and accuracy moving from **71.3% to 70.5%**.
 
 Currently, I am expanding my research toward **Active Vision (occlusion-aware re-observation and autonomous viewpoint adjustment)**, **3D Vision / LiDAR-RGB-D SLAM**, and **Embodied AI** for autonomous driving and broader robotic platforms.
 
