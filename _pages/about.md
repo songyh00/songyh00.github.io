@@ -8,13 +8,19 @@ profile:
   align: right
   image: prof_pic.jpg
   image_circular: false
-  address: >
+  more_info: >
+    <p>Physical AI Lab</p>
+    <p>Department of Computer Engineering</p>
     <p>Anyang, Gyeonggi-do, South Korea</p>
 
-news: false
-latest_posts: false
 selected_papers: true
 social: true
+
+announcements:
+  enabled: false
+
+latest_posts:
+  enabled: false
 ---
 
 I am an undergraduate researcher in the **Physical AI Lab** at Sungkyul University, majoring in Computer Engineering.
