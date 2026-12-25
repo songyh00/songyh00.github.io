@@ -1,12 +1,10 @@
 ---
 layout: page
-title: On-Device AI Public-Safety Patrol UAV System
-description: Risk-priority selective pose estimation and autonomous flight platform on NVIDIA Jetson Orin Nano
+title: Risk-Priority Selective Pose Estimation for On-Device Patrol UAVs
+description: Real-time risk-aware inference scheduling and human action recognition on NVIDIA Jetson Orin Nano
 importance: 1
 category: work
 ---
-
-> **Note:** Source code is kept private due to lab policy and ongoing paper review (KRoC 2027).
 
 ### Overview
 Designed and implemented an onboard perception and flight-test platform for autonomous public-safety patrol drones, addressing the computational bottleneck of top-down multi-person pose estimation on embedded hardware.
