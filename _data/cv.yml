@@ -41,7 +41,7 @@ cv:
         end_date: Present
         summary: Research on real-time onboard computer vision and autonomous flight perception for public-safety patrol UAVs.
         highlights:
-          - "Led person detection (YOLO26n), multi-object tracking (TrackTrack with Shared-GMC), and 2D pose estimation (RTMPose-s) for a patrol-drone perception pipeline."
+          - "Led person detection (YOLO26n), multi-object tracking (TrackTrack), and 2D pose estimation (RTMPose-s); Shared-GMC cut ID switches from 974 to 77 and tracking latency from 133.89 to 45.56 ms."
           - "Integrated the team's modules into a single pipeline, deployed it on Jetson Orin Nano 8GB, and ran the on-device experiments."
           - "Built a multi-source detection dataset (VisDrone, NOMAD, Okutama); on a single 1,800-frame aerial sequence, person AP50 rose from 39.0% to 83.5% and IDF1 from 53.8 to 79.5 over a VisDrone-only baseline."
           - "Team result: risk-priority scheduling cut pose estimation calls by 73.6% and raised throughput from 2.07 to 4.21 FPS in a 39-person scene (recall 71.3% to 70.5%)."
