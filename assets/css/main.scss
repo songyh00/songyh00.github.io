@@ -1,0 +1,15 @@
+---
+---
+.cv .date-column {
+  min-width: 150px;
+  max-width: 210px;
+  flex: 0 0 auto;
+}
+
+.cv .date-column .location {
+  white-space: normal;
+  word-break: break-word;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  margin-top: 0.25rem;
+}
