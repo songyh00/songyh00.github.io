@@ -2,7 +2,7 @@ cv:
   name: Yuhyeon Song
   label: Undergraduate Researcher · Physical AI Lab, SKU
   email: syh4779@sungkyul.ac.kr
-  location: Anyang, Gyeonggi-do, South Korea
+  location: Anyang, KR
   image: ""
   summary: Undergraduate researcher in Computer Engineering at Sungkyul University (Physical AI Lab), focusing on on-device real-time computer vision, UAV perception, active vision, 3D vision/SLAM, and Physical AI.
 
@@ -13,18 +13,19 @@ cv:
   sections:
     Education:
       - institution: Sungkyul University (SKU)
-        location: Anyang, Gyeonggi-do, South Korea
+        location: Anyang, KR
         area: Computer Engineering (Transfer Student)
         studyType: B.S. (Expected)
         start_date: 2026-03
         end_date: 2028-02
-        score: "4.33 / 4.5 (Current, through Year 3)"
+        score: "4.33 / 4.5"
         highlights:
+          - "GPA: 4.33 / 4.5 (Current, through Year 3)"
           - Undergraduate Researcher at Physical AI Lab (Mar 2026 – Present)
           - Focusing on Computer Vision, On-Device AI, Autonomous Robotics, and 3D Perception
 
       - institution: Daelim University College
-        location: Anyang, Gyeonggi-do, South Korea
+        location: Anyang, KR
         area: Computer Information
         studyType: A.S. (Associate Degree)
         start_date: 2021-03
@@ -35,26 +36,27 @@ cv:
     Experience:
       - company: Physical AI Lab, SKU
         position: Undergraduate Researcher
-        location: Anyang, Gyeonggi-do, South Korea
+        location: Anyang, KR
         start_date: 2026-03
         end_date: Present
-        summary: Real-time onboard computer vision and autonomous flight perception for public-safety patrol UAVs.
+        summary: Research on real-time onboard computer vision and autonomous flight perception for public-safety patrol UAVs.
         highlights:
-          - Built onboard perception pipeline (YOLO26n, TrackTrack with Shared-GMC, RTMPose-s, ST-GCN++) on NVIDIA Jetson Orin Nano 8GB.
-          - Reduced pose estimation calls by 73.6% and doubled throughput (~2.03x FPS) while preserving emergency detection recall.
-          - Integrated QUAD Q650-V1, Pixhawk 6X (PX4 Offboard), Intel RealSense D455, and Livox MID-360 for flight testing.
+          - Implemented and benchmarked the onboard perception pipeline (YOLO26n, TrackTrack with Shared-GMC, MobileNetV3-Small BPM, Risk-Priority Scheduler, RTMPose-s, ST-GCN++) on NVIDIA Jetson Orin Nano 8GB as part of a collaborative lab team.
+          - Reduced top-down pose estimation calls by 73.6% and achieved ~2.03x overall Jetson throughput while preserving emergency event detection recall.
+          - Assisted with QUAD Q650-V1 / Pixhawk 6X (PX4 Offboard) UAV integration and flight-test validation with Intel RealSense D455 and Livox MID-360 LiDAR.
+          - Investigating occlusion-aware active vision (autonomous viewpoint adjustment and re-observation) and 3D LiDAR/RGB-D perception.
 
     Publications:
       - title: "Lying Persons First: Risk-Priority Selective Pose Estimation for Patrol Drone Videos"
         authors:
           - Sang Woo Youn*
-          - Yu Hyeon Song*
+          - Yuhyeon Song*
           - Seong Uk Kim*
           - Hyun Seong Kang*
           - Kyoung Ok Yang†
-        publisher: Korea Robotics Society Annual Conference (KRoC)
+        publisher: "KRoC 2027 (Under Review; *Co-first authors, †Corresponding author)"
         releaseDate: 2027
-        summary: Under review (co-first author).
+        summary: "Authors: Sang Woo Youn*, Yuhyeon Song*, Seong Uk Kim*, Hyun Seong Kang*, Kyoung Ok Yang† (*Co-first authors, †Corresponding author)"
 
     Projects:
       - name: Risk-Priority Selective Pose Estimation for On-Device Patrol UAVs
@@ -62,18 +64,19 @@ cv:
         start_date: 2026-03
         end_date: Present
         highlights:
-          - Reduced multi-object tracking ID switches (974 -> 77) and latency (133.89 ms -> 45.56 ms) with Shared-GMC.
-          - Cut false lying detections by 50% (84 -> 42) across 138-person crowded multi-stream benchmarks.
+          - Tracking/GMC stage: reduced multi-object tracking ID switches (974 -> 77) and stage latency (133.89 ms -> 45.56 ms) via Shared Global Motion Compensation.
+          - Cut false lying detections by 50% (84 -> 42) and halved median time-to-first-pose (32 -> 16 frames) in 138-person crowded multi-stream benchmarks.
+          - Validated autonomous flight scenarios (5m/10m hover, lateral shift, return) with PX4 Offboard control and ULog telemetry analysis.
 
     Skills:
       - name: Programming Languages
         keywords: "Python (Primary); C++, C, Java (Working Knowledge)"
       - name: AI & Computer Vision
-        keywords: "PyTorch, OpenCV, YOLO, RTMPose, ST-GCN++, ONNX Runtime / TensorRT"
+        keywords: "PyTorch, ONNX Runtime, TensorRT, OpenCV, YOLO, RTMPose, ST-GCN++"
       - name: Robotics & Hardware
         keywords: "NVIDIA Jetson Orin Nano, ROS 2 (Integration), PX4 / Pixhawk, RealSense RGB-D, Livox 3D LiDAR"
       - name: Tools & Databases
-        keywords: "Linux, Git / GitHub, SQL, CVAT"
+        keywords: "Linux, Git / GitHub, SQL / Databases, CVAT"
 
     Interests:
       - name: Research Areas
