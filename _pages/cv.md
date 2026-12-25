@@ -6,7 +6,7 @@ nav: true
 nav_order: 5
 cv_pdf: /assets/pdf/cv.pdf
 cv_format: rendercv # options: rendercv, jsonresume
-description: Curriculum Vitae of Yuhyeon Song — Undergraduate Researcher at Physical AI Lab, SKU.
+description: Curriculum Vitae of Yu Hyeon Song — Undergraduate Researcher at Physical AI Lab, SKU.
 toc:
   sidebar: left
 ---
