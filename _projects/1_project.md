@@ -8,7 +8,12 @@ category: work
 ---
 
 ### Overview
-As part of a collaborative lab team, implemented and benchmarked an onboard perception and flight-test platform for autonomous public-safety patrol drones, addressing the computational bottleneck of top-down multi-person pose estimation on embedded hardware.
+A lab team project on onboard perception for autonomous public-safety patrol drones, addressing the computational bottleneck of top-down multi-person pose estimation on embedded hardware.
+
+### My Role
+- Led person detection, multi-object tracking, and 2D pose estimation (RTMPose-s).
+- Integrated all modules, deployed the pipeline on Jetson Orin Nano, and ran the on-device experiments.
+- Teammates developed the box posture model, risk-priority scheduler, skeleton-based action recognition, and flight-control code.
 
 ### Hardware & System Stack
 - **Airframe & Flight Controller:** QUAD Q650-V1 (650mm quadcopter) with Pixhawk 6X (PX4 Offboard control)
