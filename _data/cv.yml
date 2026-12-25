@@ -54,9 +54,9 @@ cv:
           - Seong Uk Kim*
           - Hyun Seong Kang*
           - Kyoung Ok Yang†
-        publisher: "KRoC 2027 (Under Review; *Co-first authors, †Corresponding author)"
+        publisher: KRoC 2027 (Under Review)
         releaseDate: 2027
-        summary: "Authors: Sang Woo Youn*, Yuhyeon Song*, Seong Uk Kim*, Hyun Seong Kang*, Kyoung Ok Yang† (*Co-first authors, †Corresponding author)"
+        summary: 'Sang Woo Youn\*, **Yuhyeon Song**\*, Seong Uk Kim\*, Hyun Seong Kang\*, Kyoung Ok Yang† (\*Co-first authors, †Corresponding author)'
 
     Projects:
       - name: Risk-Priority Selective Pose Estimation for On-Device Patrol UAVs
