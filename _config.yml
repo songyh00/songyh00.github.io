@@ -285,7 +285,7 @@ plugins:
 
 # Sitemap settings
 defaults:
-- scope:
+  - scope:
       path: "assets"
     values:
       sitemap: false
