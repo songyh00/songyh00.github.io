@@ -19,16 +19,17 @@ Designed and implemented an onboard perception and flight-test platform for auto
       <li><strong>Software &amp; Deployment:</strong> Python, C++, PyTorch, ONNX Runtime (CUDA EP), TensorRT, ROS 2, CVAT</li>
     </ul>
   </div>
-  <div class="col-md-5 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/projects/uav/flight_test.png" class="img-fluid rounded z-depth-1" zoomable=true alt="QUAD Q650-V1 outdoor flight test" caption="PX4 Offboard flight validation (click to zoom)." %}
+  <div class="col-md-5 mt-3 mt-md-0" style="max-width: 380px;">
+    {% include figure.liquid path="assets/img/projects/uav/flight_test.png" class="img-fluid rounded z-depth-1" zoomable=true alt="QUAD Q650-V1 outdoor flight test" caption="PX4 Offboard flight validation." %}
   </div>
 </div>
 
-<div class="row mt-2 mb-3">
-  <div class="col-sm-8" style="max-width: 520px;">
-    {% include figure.liquid path="assets/img/projects/uav/hardware_topdown.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Onboard hardware integration top-down view" caption="Top-down hardware integration (interim; callout diagram planned)." %}
+<details class="mt-2 mb-3">
+  <summary style="cursor: pointer;">Onboard hardware top-down view (interim)</summary>
+  <div class="mt-2" style="max-width: 380px;">
+    {% include figure.liquid path="assets/img/projects/uav/hardware_topdown.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Onboard hardware integration top-down view" caption="Top-down hardware integration." %}
   </div>
-</div>
+</details>
 
 ### Vision AI Pipeline
 1. **Detection & Motion-Compensated Tracking:** Fine-tuned `YOLO26n` + `TrackTrack` with Shared Global Motion Compensation (`sparseOptFlow`), reducing ID switches from **974 → 77** and tracking latency from **133.89 ms → 45.56 ms**.
