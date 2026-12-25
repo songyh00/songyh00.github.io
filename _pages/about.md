@@ -9,8 +9,10 @@ profile:
   image: prof_pic.jpg
   image_circular: false
   more_info: >
-    <p>Physical AI Lab, SKU</p>
-    <p>Anyang, KR</p>
+    <div style="text-align: right;">
+      <p style="margin: 0;">Physical AI Lab, SKU</p>
+      <p style="margin: 0;">Anyang, KR</p>
+    </div>
 
 selected_papers: true
 social: true
