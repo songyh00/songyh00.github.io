@@ -66,7 +66,7 @@ cv:
         start_date: 2026-03
         end_date: Present
         highlights:
-          - "Reduced multi-object tracking ID switches (974 → 77) and tracking-stage latency (133.89 ms → 45.56 ms) via Shared Global Motion Compensation."
+          - "My role: person detection, multi-object tracking, 2D pose estimation, module integration, and Jetson deployment."
           - "Team result: cut false lying detections by 50% (84 → 42) compared with full pose estimation."
           - "Team result: halved median time-to-first-pose (32 → 16 frames) compared with round-robin scheduling in a 138-person multi-stream benchmark."
           - "Team result: validated autonomous flight scenarios (5m/10m hover, lateral shift, return) with PX4 Offboard control and ULog telemetry analysis."
