@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<style>
+  /* 목록 점 숨기기 */
+  .cv .list-group > .list-group-item {
+    list-style: none !important;
+  }
+  /* Publications 날짜 배지를 다른 섹션과 맞추기 */
+  .cv .list-group-item > .row > .col-sm-2:not(.date-column) {
+    transform: translateX(-15px) translateY(-5px);
+  }
+</style>
+
+{% al_folio_cv_render %}
