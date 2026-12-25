@@ -1,14 +1,14 @@
 ---
 layout: page
 title: Risk-Priority Selective Pose Estimation for On-Device Patrol UAVs
-description: Real-time risk-aware inference scheduling and human action recognition on NVIDIA Jetson Orin Nano
+description: On-device risk-aware inference scheduling and human action recognition on NVIDIA Jetson Orin Nano
 img: assets/img/projects/uav/flight_test.png
 importance: 1
 category: work
 ---
 
 ### Overview
-Designed and implemented an onboard perception and flight-test platform for autonomous public-safety patrol drones, addressing the computational bottleneck of top-down multi-person pose estimation on embedded hardware.
+As part of a collaborative lab team, implemented and benchmarked an onboard perception and flight-test platform for autonomous public-safety patrol drones, addressing the computational bottleneck of top-down multi-person pose estimation on embedded hardware.
 
 ### Hardware & System Stack
 - **Airframe & Flight Controller:** QUAD Q650-V1 (650mm quadcopter) with Pixhawk 6X (PX4 Offboard control)
@@ -17,7 +17,7 @@ Designed and implemented an onboard perception and flight-test platform for auto
 
 <div class="row mt-2 mb-3">
   <div class="col-md-6" style="max-width: 380px;">
-    {% include figure.liquid path="assets/img/projects/uav/hardware_topdown.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Onboard hardware integration top-down view" caption="Onboard hardware integration." %}
+    {% include figure.liquid path="assets/img/projects/uav/hardware_topdown.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Onboard hardware integration top-down view" caption="Source: QUAD (interim diagram; custom callout planned)." %}
   </div>
   <div class="col-md-6 mt-3 mt-md-0" style="max-width: 380px;">
     {% include figure.liquid path="assets/img/projects/uav/flight_test.png" class="img-fluid rounded z-depth-1" zoomable=true alt="QUAD Q650-V1 outdoor flight test" caption="PX4 Offboard flight validation." %}
@@ -40,11 +40,12 @@ Evaluated at 1280×720 resolution (ONNX Runtime FP32).
 | Condition | Pose Calls | Events Found | Recall (%) | False LY | Jetson FPS (39 / 7 ppl) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **E1: Full Pose** | 53,261 | 5 / 8 | 71.3 | 84 | 2.07 / 5.55 |
-| **E2: RPS (Ours)** | **14,040 (-73.6%)** | **5 / 8** | **70.5** | **42 (-50%)** | **4.21 / 5.75 (~2.03x)** |
+| **E2: RPS (Ours)** | **14,040 (-73.6%)** | **5 / 8** | **70.5** | **42 (-50%)** | **4.21 (~2.03x) / 5.75** |
 | **E3: Round-Robin** | 14,040 | 5 / 8 | 71.3 | 79 | 5.95 / 7.41 |
 | **E4: BPM Only** | 0 | 4 / 8 | 32.7 | 194 | 5.60 / 8.35 |
 
-- **Crowded Multi-Stream Benchmark (138 people/frame, 15 events, $K=1$):** Round-Robin missed all events (0/15), whereas RPS detected 3–5 events per run, cutting median time-to-first-pose from **32 → 16 frames** and median revisit interval for lying persons from **332 → 57 frames**.
+- **RPS vs. Round-Robin:** While Round-Robin has higher raw FPS and slightly higher recall on the main split, RPS reduces false lying detections (**79 → 42**) and enables event detection in crowded 138-person multi-stream runs (**0/15 → 3–5 events/run**).
+- **Crowded Multi-Stream Benchmark (138 people/frame, 15 events, $K=1$):** Cut median time-to-first-pose from **32 → 16 frames** and median revisit interval for lying persons from **332 → 57 frames**.
 - **Outdoor Flight Verification:** Conducted 8 PX4 Offboard flight missions (ascent, 5m/10m hover, lateral shift, return, and landing) with onboard RGB logging and ULog telemetry analysis.
 
 ### Next Research Direction
