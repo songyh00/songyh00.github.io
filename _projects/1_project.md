@@ -24,6 +24,12 @@ Designed and implemented an onboard perception and flight-test platform for auto
   </div>
 </div>
 
+<div class="row mt-2 mb-3">
+  <div class="col-sm-8" style="max-width: 520px;">
+    {% include figure.liquid path="assets/img/projects/uav/hardware_topdown.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Onboard hardware integration top-down view" caption="Top-down hardware integration (interim; callout diagram planned)." %}
+  </div>
+</div>
+
 ### Vision AI Pipeline
 1. **Detection & Motion-Compensated Tracking:** Fine-tuned `YOLO26n` + `TrackTrack` with Shared Global Motion Compensation (`sparseOptFlow`), reducing ID switches from **974 → 77** and tracking latency from **133.89 ms → 45.56 ms**.
 2. **Box Posture Model (BPM):** Lightweight `MobileNetV3-Small (0.75x)` trained with Hard Negative mining to extract standing/sitting/lying cues for all tracked persons.
@@ -49,15 +55,6 @@ Evaluated at 1280×720 resolution (ONNX Runtime FP32).
 
 - **Crowded Multi-Stream Benchmark (138 people/frame, 15 events, $K=1$):** Round-Robin missed all events (0/15), whereas RPS detected 3–5 events per run, cutting median time-to-first-pose from **32 → 16 frames** and median revisit interval for lying persons from **332 → 57 frames**.
 - **Outdoor Flight Verification:** Conducted 8 PX4 Offboard flight missions (ascent, 5m/10m hover, lateral shift, return, and landing) with onboard RGB logging and ULog telemetry analysis.
-
-<div class="row mt-3 mb-2">
-  <div class="col-sm-6">
-    {% include figure.liquid path="assets/img/projects/uav/hardware_topdown.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Onboard hardware integration top-down view" caption="Top-down hardware integration (interim)." %}
-  </div>
-  <div class="col-sm-6 mt-3 mt-sm-0">
-    {% include figure.liquid path="assets/img/projects/uav/flight_test.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Outdoor patrol UAV hover test" caption="Outdoor flight validation." %}
-  </div>
-</div>
 
 ### Next Research Direction
 - **Active Vision (Re-observation):** Autonomous viewpoint adjustment and hovering re-verification when targets are occluded or lying vertically along the camera axis.
