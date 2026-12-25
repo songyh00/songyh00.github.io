@@ -26,7 +26,7 @@ latest_posts:
 
 I am **Yu Hyeon Song**, an undergraduate researcher in the **Physical AI Lab** at **Sungkyul University (SKU)**, majoring in Computer Engineering.
 
-My research focuses on **on-device computer vision** and **Physical AI** for autonomous robotic systems. As part of a collaborative lab team, I implemented the detection, tracking, and pose estimation stages of an onboard perception pipeline for public-safety patrol UAVs on an **NVIDIA Jetson Orin Nano 8GB**. The team's risk-priority scheduling cut pose estimation calls by **73.6%** and raised throughput from **2.07 to 4.21 FPS** in a crowded 39-person scene (recall 71.3% → 70.5%).
+My research focuses on **on-device computer vision** and **Physical AI** for autonomous robotic systems. In a lab team building a perception pipeline for public-safety patrol UAVs, I led person detection, multi-object tracking, and 2D pose estimation, integrated the team's modules, and deployed and benchmarked the full pipeline on an **NVIDIA Jetson Orin Nano 8GB**. The team's risk-priority scheduling cut pose estimation calls by **73.6%** and raised throughput from **2.07 to 4.21 FPS** in a crowded 39-person scene (recall 71.3% → 70.5%).
 
 Currently, I am expanding my research toward **Active Vision (occlusion-aware re-observation and autonomous viewpoint adjustment)**, **3D Vision / LiDAR-RGB-D SLAM**, and **Embodied AI** for autonomous driving and broader robotic platforms.
 
