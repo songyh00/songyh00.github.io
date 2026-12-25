@@ -3,7 +3,7 @@
 # -----------------------------------------------------------------------------
 
 title: blank # the website title (if blank, full name will be used instead)
-first_name: Yuhyeon
+first_name: Yu Hyeon
 middle_name:
 last_name: Song
 contact_note: >
@@ -16,7 +16,7 @@ footer_text: >
   Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
 keywords: Yuhyeon Song, SKU, Physical AI, computer vision, UAV, Jetson Orin Nano, active vision, SLAM
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: ◈ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
 
 url: https://songyh00.github.io # the base hostname & protocol for your site
@@ -99,7 +99,7 @@ navbar_fixed: true
 footer_fixed: true
 search_enabled: true
 socials_in_search: true
-posts_in_search: true
+posts_in_search: false
 bib_search: true
 
 # Dimensions
@@ -189,15 +189,7 @@ newsletter:
 # -----------------------------------------------------------------------------
 
 collections:
-  books:
-    output: true
-  news:
-    defaults:
-      layout: post
-    output: true
   projects:
-    output: true
-  teachings:
     output: true
 
 # -----------------------------------------------------------------------------
@@ -220,81 +212,80 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
-  - AGENTS.md
-  - al-folio-upgrade-report.md
-  - bin/
-  - CLAUDE.md
-  - Dockerfile
-  - docker-compose.yml
-  - docker-compose-slim.yml
-  - docs/
-  - Gemfile
-  - Gemfile.lock
-  - LICENSE
-  - lighthouse_results/
-  - package.json
-  - package-lock.json
-  - _pages/about_einstein.md
-  - purgecss.config.js
-  - README.md
-  - readme_preview/
-  - gems/
-  - migrations/
-  - vendor
+- AGENTS.md
+- al-folio-upgrade-report.md
+- bin/
+- CLAUDE.md
+- Dockerfile
+- docker-compose.yml
+- docker-compose-slim.yml
+- docs/
+- Gemfile
+- Gemfile.lock
+- LICENSE
+- lighthouse_results/
+- package.json
+- package-lock.json
+- purgecss.config.js
+- README.md
+- readme_preview/
+- gems/
+- migrations/
+- vendor
 keep_files:
-  - CNAME
-  - .nojekyll
+- CNAME
+- .nojekyll
 
 # Use al_folio_core as the theme runtime; local files can still override theme files.
 theme: al_folio_core
 
 # Plug-ins
 plugins:
-  - jekyll-3rd-party-libraries
-  - jekyll-archives-v2
-  - jekyll-cache-bust
-  - jekyll-email-protect
-  - jekyll-feed
-  - jekyll-get-json
-  - jekyll-imagemagick
-  - jekyll-jupyter-notebook
-  - jekyll-link-attributes
-  - jekyll-minifier
-  - jekyll-paginate-v2
-  - jekyll-regex-replace
-  - jekyll/scholar
-  - jekyll-sitemap
-  - jekyll-socials
-  - jekyll-tabs
-  - jekyll-terser
-  - jekyll-toc
-  - jekyll-twitter-plugin
-  - jemoji
+- jekyll-3rd-party-libraries
+- jekyll-archives-v2
+- jekyll-cache-bust
+- jekyll-email-protect
+- jekyll-feed
+- jekyll-get-json
+- jekyll-imagemagick
+- jekyll-jupyter-notebook
+- jekyll-link-attributes
+- jekyll-minifier
+- jekyll-paginate-v2
+- jekyll-regex-replace
+- jekyll/scholar
+- jekyll-sitemap
+- jekyll-socials
+- jekyll-tabs
+- jekyll-terser
+- jekyll-toc
+- jekyll-twitter-plugin
+- jemoji
 
   # al-folio plugins
-  - al_folio_core
-  - al_icons
-  - al_folio_cv
-  - al_folio_distill
-  - al_folio_upgrade
-  - al_folio_bootstrap_compat
-  - al_cookie
-  - al_analytics
-  - al_citations
-  - al_ext_posts
-  - al_img_tools
-  - al_search
-  - al_charts
-  - al_math
-  - al_comments
-  - al_newsletter
-  - al_email_protect
-  - al_marimo
-  - al_rtl
+- al_folio_core
+- al_icons
+- al_folio_cv
+- al_folio_distill
+- al_folio_upgrade
+- al_folio_bootstrap_compat
+- al_cookie
+- al_analytics
+- al_citations
+- al_ext_posts
+- al_img_tools
+- al_search
+- al_charts
+- al_math
+- al_comments
+- al_newsletter
+- al_email_protect
+- al_marimo
+- al_rtl
 
 # Sitemap settings
 defaults:
-  - scope:
+- scope:
       path: "assets"
     values:
       sitemap: false
@@ -330,13 +321,7 @@ terser:
 
 jekyll-archives:
   posts:
-    enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
-    permalinks:
-      year: "/blog/:year/"
-      tags: "/blog/:type/:name/"
-      categories: "/blog/:type/:name/"
-  books:
-    enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
+    enabled: []
 
 display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"] # these tags will be displayed on the front page of your blog
 display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
@@ -374,7 +359,7 @@ scholar:
 # Customize badge behavior in _layouts/bib.liquid
 enable_publication_badges:
   altmetric: true # Altmetric badge (Customization options: https://badge-docs.altmetric.com/index.html)
-  dimensions: true # Dimensions badge (Customization options: https://badge.dimensions.ai/)
+  dimensions: true # Dimensions badge (Customization options: https://badge-docs.altmetric.com/index.html)
   google_scholar: true # Google Scholar badge (https://scholar.google.com/intl/en/scholar/citations.html)
   inspirehep: true # Inspire HEP badge (https://help.inspirehep.net/knowledge-base/citation-metrics/)
 
@@ -436,17 +421,17 @@ external_links:
 imagemagick:
   enabled: true # enables responsive images for your site (recommended, see https://github.com/alshedivat/al-folio/issues/537)
   widths:
-    - 480
-    - 800
-    - 1400
+- 480
+- 800
+- 1400
   input_directories:
-    - assets/img/
+- assets/img/
   input_formats:
-    - ".jpg"
-    - ".jpeg"
-    - ".png"
-    - ".tiff"
-    - ".gif"
+- ".jpg"
+- ".jpeg"
+- ".png"
+- ".tiff"
+- ".gif"
   output_formats:
     webp: "-auto-orient -quality 85"
 
@@ -685,19 +670,19 @@ third_party_libraries:
 # -----------------------------------------------------------------------------
 
 jekyll_get_json:
-  - data: resume
+- data: resume
     json: assets/json/resume.json # it can also be an url
 
 jsonresume:
-  - basics
-  - work
-  - education
-  - publications
-  - projects
-  - volunteer
-  - awards
-  - certificates
-  - skills
-  - languages
-  - interests
-  - references
+- basics
+- work
+- education
+- publications
+- projects
+- volunteer
+- awards
+- certificates
+- skills
+- languages
+- interests
+- references
