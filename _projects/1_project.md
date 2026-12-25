@@ -17,7 +17,7 @@ As part of a collaborative lab team, implemented and benchmarked an onboard perc
 
 <div class="row justify-content-center mt-2 mb-3">
   <div class="col-md-6 mx-auto" style="max-width: 380px;">
-    {% include figure.liquid path="assets/img/projects/uav/hardware_topdown.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Onboard hardware integration top-down view" caption="Source: QUAD (interim diagram; custom callout planned)." %}
+    {% include figure.liquid path="assets/img/projects/uav/hardware_topdown.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Onboard hardware integration top-down view" caption="Image source: QUAD." %}
   </div>
   <div class="col-md-6 mx-auto mt-3 mt-md-0" style="max-width: 380px;">
     {% include figure.liquid path="assets/img/projects/uav/flight_test.png" class="img-fluid rounded z-depth-1" zoomable=true alt="QUAD Q650-V1 outdoor flight test" caption="PX4 Offboard flight validation." %}
@@ -45,7 +45,7 @@ Evaluated at 1280×720 resolution (ONNX Runtime FP32).
 | **E4: BPM Only** | 0 | 4 / 8 | 32.7 | 194 | 5.60 / 8.35 |
 
 - **RPS vs. Round-Robin:** While Round-Robin has higher raw FPS and slightly higher recall on the main split, RPS reduces false lying detections (**79 → 42**) and enables event detection in crowded 138-person multi-stream runs (**0/15 → 3–5 events/run**).
-- **Crowded Multi-Stream Benchmark (138 people/frame, 15 events, $K=1$):** Cut median time-to-first-pose from **32 → 16 frames** and median revisit interval for lying persons from **332 → 57 frames**.
+- **Crowded Multi-Stream Benchmark (138 people/frame, 15 events, $K=1$):** Compared with Round-Robin, cut median time-to-first-pose from **32 → 16 frames** and median revisit interval for lying persons from **332 → 57 frames**.
 - **Outdoor Flight Verification:** Conducted 8 PX4 Offboard flight missions (ascent, 5m/10m hover, lateral shift, return, and landing) with onboard RGB logging and ULog telemetry analysis.
 
 ### Next Research Direction
