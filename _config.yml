@@ -220,81 +220,81 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
-- AGENTS.md
-- al-folio-upgrade-report.md
-- bin/
-- CLAUDE.md
-- Dockerfile
-- docker-compose.yml
-- docker-compose-slim.yml
-- docs/
-- Gemfile
-- Gemfile.lock
-- LICENSE
-- lighthouse_results/
-- package.json
-- package-lock.json
-- _pages/about_einstein.md
-- purgecss.config.js
-- README.md
-- readme_preview/
-- gems/
-- migrations/
-- vendor
+  - AGENTS.md
+  - al-folio-upgrade-report.md
+  - bin/
+  - CLAUDE.md
+  - Dockerfile
+  - docker-compose.yml
+  - docker-compose-slim.yml
+  - docs/
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - lighthouse_results/
+  - package.json
+  - package-lock.json
+  - _pages/about_einstein.md
+  - purgecss.config.js
+  - README.md
+  - readme_preview/
+  - gems/
+  - migrations/
+  - vendor
 keep_files:
-- CNAME
-- .nojekyll
+  - CNAME
+  - .nojekyll
 
 # Use al_folio_core as the theme runtime; local files can still override theme files.
 theme: al_folio_core
 
 # Plug-ins
 plugins:
-- jekyll-3rd-party-libraries
-- jekyll-archives-v2
-- jekyll-cache-bust
-- jekyll-email-protect
-- jekyll-feed
-- jekyll-get-json
-- jekyll-imagemagick
-- jekyll-jupyter-notebook
-- jekyll-link-attributes
-- jekyll-minifier
-- jekyll-paginate-v2
-- jekyll-regex-replace
-- jekyll/scholar
-- jekyll-sitemap
-- jekyll-socials
-- jekyll-tabs
-- jekyll-terser
-- jekyll-toc
-- jekyll-twitter-plugin
-- jemoji
+  - jekyll-3rd-party-libraries
+  - jekyll-archives-v2
+  - jekyll-cache-bust
+  - jekyll-email-protect
+  - jekyll-feed
+  - jekyll-get-json
+  - jekyll-imagemagick
+  - jekyll-jupyter-notebook
+  - jekyll-link-attributes
+  - jekyll-minifier
+  - jekyll-paginate-v2
+  - jekyll-regex-replace
+  - jekyll/scholar
+  - jekyll-sitemap
+  - jekyll-socials
+  - jekyll-tabs
+  - jekyll-terser
+  - jekyll-toc
+  - jekyll-twitter-plugin
+  - jemoji
 
   # al-folio plugins
-- al_folio_core
-- al_icons
-- al_folio_cv
-- al_folio_distill
-- al_folio_upgrade
-- al_folio_bootstrap_compat
-- al_cookie
-- al_analytics
-- al_citations
-- al_ext_posts
-- al_img_tools
-- al_search
-- al_charts
-- al_math
-- al_comments
-- al_newsletter
-- al_email_protect
-- al_marimo
-- al_rtl
+  - al_folio_core
+  - al_icons
+  - al_folio_cv
+  - al_folio_distill
+  - al_folio_upgrade
+  - al_folio_bootstrap_compat
+  - al_cookie
+  - al_analytics
+  - al_citations
+  - al_ext_posts
+  - al_img_tools
+  - al_search
+  - al_charts
+  - al_math
+  - al_comments
+  - al_newsletter
+  - al_email_protect
+  - al_marimo
+  - al_rtl
 
 # Sitemap settings
 defaults:
-- scope:
+  - scope:
       path: "assets"
     values:
       sitemap: false
@@ -436,17 +436,17 @@ external_links:
 imagemagick:
   enabled: true # enables responsive images for your site (recommended, see https://github.com/alshedivat/al-folio/issues/537)
   widths:
-- 480
-- 800
-- 1400
+    - 480
+    - 800
+    - 1400
   input_directories:
-- assets/img/
+    - assets/img/
   input_formats:
-- ".jpg"
-- ".jpeg"
-- ".png"
-- ".tiff"
-- ".gif"
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".tiff"
+    - ".gif"
   output_formats:
     webp: "-auto-orient -quality 85"
 
@@ -685,19 +685,19 @@ third_party_libraries:
 # -----------------------------------------------------------------------------
 
 jekyll_get_json:
-- data: resume
+  - data: resume
     json: assets/json/resume.json # it can also be an url
 
 jsonresume:
-- basics
-- work
-- education
-- publications
-- projects
-- volunteer
-- awards
-- certificates
-- skills
-- languages
-- interests
-- references
+  - basics
+  - work
+  - education
+  - publications
+  - projects
+  - volunteer
+  - awards
+  - certificates
+  - skills
+  - languages
+  - interests
+  - references
