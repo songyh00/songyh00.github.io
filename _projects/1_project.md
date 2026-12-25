@@ -11,25 +11,18 @@ category: work
 Designed and implemented an onboard perception and flight-test platform for autonomous public-safety patrol drones, addressing the computational bottleneck of top-down multi-person pose estimation on embedded hardware.
 
 ### Hardware & System Stack
-<div class="row align-items-start mt-2 mb-3">
-  <div class="col-md-7">
-    <ul>
-      <li><strong>Airframe &amp; Flight Controller:</strong> QUAD Q650-V1 (650mm quadcopter) with Pixhawk 6X (PX4 Offboard control)</li>
-      <li><strong>Companion Computer &amp; Sensors:</strong> NVIDIA Jetson Orin Nano 8GB, Intel RealSense D455 (RGB-D), Livox MID-360 (3D LiDAR), Optical Flow &amp; Rangefinder</li>
-      <li><strong>Software &amp; Deployment:</strong> Python, C++, PyTorch, ONNX Runtime (CUDA EP), TensorRT, ROS 2, CVAT</li>
-    </ul>
+- **Airframe & Flight Controller:** QUAD Q650-V1 (650mm quadcopter) with Pixhawk 6X (PX4 Offboard control)
+- **Companion Computer & Sensors:** NVIDIA Jetson Orin Nano 8GB, Intel RealSense D455 (RGB-D), Livox MID-360 (3D LiDAR), Optical Flow & Rangefinder
+- **Software & Deployment:** Python, C++, PyTorch, ONNX Runtime (CUDA EP), TensorRT, ROS 2, CVAT
+
+<div class="row mt-2 mb-3">
+  <div class="col-md-6" style="max-width: 380px;">
+    {% include figure.liquid path="assets/img/projects/uav/hardware_topdown.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Onboard hardware integration top-down view" caption="Onboard hardware integration." %}
   </div>
-  <div class="col-md-5 mt-3 mt-md-0" style="max-width: 380px;">
+  <div class="col-md-6 mt-3 mt-md-0" style="max-width: 380px;">
     {% include figure.liquid path="assets/img/projects/uav/flight_test.png" class="img-fluid rounded z-depth-1" zoomable=true alt="QUAD Q650-V1 outdoor flight test" caption="PX4 Offboard flight validation." %}
   </div>
 </div>
-
-<details class="mt-2 mb-3">
-  <summary style="cursor: pointer;">Onboard hardware top-down view (interim)</summary>
-  <div class="mt-2" style="max-width: 380px;">
-    {% include figure.liquid path="assets/img/projects/uav/hardware_topdown.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Onboard hardware integration top-down view" caption="Top-down hardware integration." %}
-  </div>
-</details>
 
 ### Vision AI Pipeline
 1. **Detection & Motion-Compensated Tracking:** Fine-tuned `YOLO26n` + `TrackTrack` with Shared Global Motion Compensation (`sparseOptFlow`), reducing ID switches from **974 → 77** and tracking latency from **133.89 ms → 45.56 ms**.
@@ -37,12 +30,9 @@ Designed and implemented an onboard perception and flight-test platform for auto
 3. **Risk-Priority Scheduler (RPS):** Allocates top-down pose estimation budget ($K$ persons/frame) based on risk score rise ($\Delta v_i$), bounding-box aspect-ratio change ($r_i$), waiting time ($w_i$), and crowd density ($m_i$).
 4. **Skeleton-Based Decision:** `RTMPose-s` → `ST-GCN++` (16-frame normalized keypoint sequence) with camera-compensated motion veto.
 
-<details class="mt-2 mb-3">
-  <summary style="cursor: pointer;">Interim pipeline diagram (Korean labels; English redraw planned)</summary>
-  <div class="mt-2" style="max-width: 640px;">
-    {% include figure.liquid path="assets/img/projects/uav/pipeline_flow_kr.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Interim vision AI pipeline flow diagram" %}
-  </div>
-</details>
+<div class="mt-2 mb-3" style="max-width: 640px;">
+  {% include figure.liquid path="assets/img/projects/uav/pipeline_flow_kr.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Interim vision AI pipeline flow diagram" caption="Vision AI pipeline flow." %}
+</div>
 
 ### Quantitative Results (NVIDIA Jetson Orin Nano 8GB)
 Evaluated at 1280×720 resolution (ONNX Runtime FP32).
