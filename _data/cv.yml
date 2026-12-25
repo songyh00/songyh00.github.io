@@ -41,10 +41,11 @@ cv:
         end_date: Present
         summary: Research on real-time onboard computer vision and autonomous flight perception for public-safety patrol UAVs.
         highlights:
-          - "Implemented the detection, tracking, and pose estimation stages of an onboard perception pipeline (YOLO26n, TrackTrack with Shared-GMC, RTMPose-s, ST-GCN++) on Jetson Orin Nano 8GB."
+          - "Led person detection (YOLO26n), multi-object tracking (TrackTrack with Shared-GMC), and 2D pose estimation (RTMPose-s) for a patrol-drone perception pipeline."
+          - "Integrated the team's modules into a single pipeline, deployed it on Jetson Orin Nano 8GB, and ran the on-device experiments."
           - "Built a multi-source detection dataset (VisDrone, NOMAD, Okutama); on a single 1,800-frame aerial sequence, person AP50 rose from 39.0% to 83.5% and IDF1 from 53.8 to 79.5 over a VisDrone-only baseline."
           - "Team result: risk-priority scheduling cut pose estimation calls by 73.6% and raised throughput from 2.07 to 4.21 FPS in a 39-person scene (recall 71.3% to 70.5%)."
-          - "Helped integrate a QUAD Q650-V1 with Pixhawk 6X (PX4 Offboard), RealSense D455, and Livox MID-360, and validate flights."
+          - "Contributed to planning outdoor flight tests (PX4 Offboard) with the team."
           - "Currently investigating occlusion-aware active vision and 3D LiDAR/RGB-D perception."
 
     Publications:
@@ -68,15 +69,15 @@ cv:
           - "Reduced multi-object tracking ID switches (974 → 77) and tracking-stage latency (133.89 ms → 45.56 ms) via Shared Global Motion Compensation."
           - "Team result: cut false lying detections by 50% (84 → 42) compared with full pose estimation."
           - "Team result: halved median time-to-first-pose (32 → 16 frames) compared with round-robin scheduling in a 138-person multi-stream benchmark."
-          - Validated autonomous flight scenarios (5m/10m hover, lateral shift, return) with PX4 Offboard control and ULog telemetry analysis.
+          - "Team result: validated autonomous flight scenarios (5m/10m hover, lateral shift, return) with PX4 Offboard control and ULog telemetry analysis."
 
     Skills:
       - name: Programming Languages
         keywords: "Python (Primary); C++, C, Java (Working Knowledge)"
       - name: AI & Computer Vision
-        keywords: "PyTorch, ONNX Runtime, TensorRT, OpenCV, YOLO, RTMPose, ST-GCN++"
+        keywords: "PyTorch, ONNX Runtime, TensorRT, OpenCV, YOLO, RTMPose"
       - name: Robotics & Hardware
-        keywords: "NVIDIA Jetson Orin Nano, ROS 2 (Integration), PX4 / Pixhawk, RealSense RGB-D, Livox 3D LiDAR"
+        keywords: "NVIDIA Jetson Orin Nano, ROS 2 (Basic), RealSense RGB-D"
       - name: Tools & Databases
         keywords: "Linux, Git / GitHub, SQL / Databases, CVAT"
 
