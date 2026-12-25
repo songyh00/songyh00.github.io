@@ -4,17 +4,17 @@
 
 title: blank # the website title (if blank, full name will be used instead)
 first_name: Yuhyeon
-middle_name: 
+middle_name:
 last_name: Song
 contact_note: >
-  You can even add a little note about which of these is the best way to reach you.
+  Feel free to reach out via email for research inquiries or graduate admissions (March 2028).
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+  Personal research website of Yuhyeon Song (SKU Physical AI Lab): on-device real-time computer vision, UAV perception, active vision, 3D vision, and Physical AI.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
-  Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
+  Hosted by <a href="https://pages.github.io/" target="_blank">GitHub Pages</a>.
   Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+keywords: Yuhyeon Song, SKU, Physical AI, computer vision, UAV, Jetson Orin Nano, active vision, SLAM
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
@@ -119,7 +119,7 @@ og_image: # The site-wide (default for all links) Open Graph preview image
 # -----------------------------------------------------------------------------
 
 analytics:
-  # For Google Analytics, see https://support.google.com/analytics/answer/10447272?hl=en&ref_topic=14088998&sjid=5129943941510317771-SA#zippy=%2Cgoogle-sites
+  # For Google Analytics, see https://support.google.com/analytics/answer/10447272?hl=ko&ref_topic=14088998&sjid=5129943941510317771-SA#zippy=%2Cgoogle-sites
   # and follow the instructions for Google Sites. You will need to create a Google Analytics property and copy the Google tag ID.
   google: # your Google Analytics measurement ID (format: G-XXXXXXXXXX)
   cronitor: # cronitor RUM analytics site ID (format: XXXXXXXXX)
@@ -128,7 +128,7 @@ analytics:
   cloudflare: # your Cloudflare Web Analytics beacon token (32 hex characters)
 enable_simple_analytics: false # Simple Analytics identifies a site by its domain, so it has no ID to set above
 
-# For Google Search Console, see https://support.google.com/webmasters/answer/9008080?hl=en#meta_tag_verification&zippy=%2Chtml-tag
+# For Google Search Console, see https://support.google.com/webmasters/answer/9008080?hl=ko#meta_tag_verification&zippy=%2Chtml-tag
 google_site_verification: # your google-site-verification ID (Google Search Console)
 bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 
@@ -136,8 +136,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: al-folio # blog_name will be displayed in your blog page
-blog_description: a simple whitespace theme for academics
+blog_name: Yuhyeon Song # blog_name will be displayed in your blog page
+blog_description: Research notes and updates from SKU
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
@@ -166,24 +166,14 @@ giscus:
   lang: en
 
 # Disqus comments (DEPRECATED)
-disqus_shortname: al-folio # put your disqus shortname
+disqus_shortname: # put your disqus shortname
 # https://help.disqus.com/en/articles/1717111-what-s-a-shortname
 
 # External sources.
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
 # Optional: Set default categories and tags for posts from each source.
-external_sources:
-  - name: medium.com
-    rss_url: https://medium.com/@al-folio/feed
-    categories: [external-posts]
-    tags: [medium]
-  - name: Google Blog
-    posts:
-      - url: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
-        published_date: 2024-05-14
-    categories: [external-posts]
-    tags: [google]
+external_sources: []
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -230,81 +220,81 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
-  - AGENTS.md
-  - al-folio-upgrade-report.md
-  - bin/
-  - CLAUDE.md
-  - Dockerfile
-  - docker-compose.yml
-  - docker-compose-slim.yml
-  - docs/
-  - Gemfile
-  - Gemfile.lock
-  - LICENSE
-  - lighthouse_results/
-  - package.json
-  - package-lock.json
-  - _pages/about_einstein.md
-  - purgecss.config.js
-  - README.md
-  - readme_preview/
-  - gems/
-  - migrations/
-  - vendor
+- AGENTS.md
+- al-folio-upgrade-report.md
+- bin/
+- CLAUDE.md
+- Dockerfile
+- docker-compose.yml
+- docker-compose-slim.yml
+- docs/
+- Gemfile
+- Gemfile.lock
+- LICENSE
+- lighthouse_results/
+- package.json
+- package-lock.json
+- _pages/about_einstein.md
+- purgecss.config.js
+- README.md
+- readme_preview/
+- gems/
+- migrations/
+- vendor
 keep_files:
-  - CNAME
-  - .nojekyll
+- CNAME
+- .nojekyll
 
 # Use al_folio_core as the theme runtime; local files can still override theme files.
 theme: al_folio_core
 
 # Plug-ins
 plugins:
-  - jekyll-3rd-party-libraries
-  - jekyll-archives-v2
-  - jekyll-cache-bust
-  - jekyll-email-protect
-  - jekyll-feed
-  - jekyll-get-json
-  - jekyll-imagemagick
-  - jekyll-jupyter-notebook
-  - jekyll-link-attributes
-  - jekyll-minifier
-  - jekyll-paginate-v2
-  - jekyll-regex-replace
-  - jekyll/scholar
-  - jekyll-sitemap
-  - jekyll-socials
-  - jekyll-tabs
-  - jekyll-terser
-  - jekyll-toc
-  - jekyll-twitter-plugin
-  - jemoji
+- jekyll-3rd-party-libraries
+- jekyll-archives-v2
+- jekyll-cache-bust
+- jekyll-email-protect
+- jekyll-feed
+- jekyll-get-json
+- jekyll-imagemagick
+- jekyll-jupyter-notebook
+- jekyll-link-attributes
+- jekyll-minifier
+- jekyll-paginate-v2
+- jekyll-regex-replace
+- jekyll/scholar
+- jekyll-sitemap
+- jekyll-socials
+- jekyll-tabs
+- jekyll-terser
+- jekyll-toc
+- jekyll-twitter-plugin
+- jemoji
 
   # al-folio plugins
-  - al_folio_core
-  - al_icons
-  - al_folio_cv
-  - al_folio_distill
-  - al_folio_upgrade
-  - al_folio_bootstrap_compat
-  - al_cookie
-  - al_analytics
-  - al_citations
-  - al_ext_posts
-  - al_img_tools
-  - al_search
-  - al_charts
-  - al_math
-  - al_comments
-  - al_newsletter
-  - al_email_protect
-  - al_marimo
-  - al_rtl
+- al_folio_core
+- al_icons
+- al_folio_cv
+- al_folio_distill
+- al_folio_upgrade
+- al_folio_bootstrap_compat
+- al_cookie
+- al_analytics
+- al_citations
+- al_ext_posts
+- al_img_tools
+- al_search
+- al_charts
+- al_math
+- al_comments
+- al_newsletter
+- al_email_protect
+- al_marimo
+- al_rtl
 
 # Sitemap settings
 defaults:
-  - scope:
+- scope:
       path: "assets"
     values:
       sitemap: false
@@ -356,8 +346,8 @@ display_categories: ["external-services"] # these categories will be displayed o
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: [Einstein]
-  first_name: [Albert, A.]
+  last_name: [Song]
+  first_name: [Yuhyeon, Yu Hyeon, Y.]
 
   style: apa
   locale: en
@@ -420,7 +410,7 @@ filtered_bibtex_keywords:
   ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)
-max_author_limit: 3 # leave blank to always show all authors
+max_author_limit: 5 # leave blank to always show all authors
 more_authors_animation_delay: 10 # more authors are revealed on click using animation; smaller delay means faster animation
 
 # Enables publication thumbnails. If disabled, none of the publications will display thumbnails, even if specified in the bib entry.
@@ -446,17 +436,17 @@ external_links:
 imagemagick:
   enabled: true # enables responsive images for your site (recommended, see https://github.com/alshedivat/al-folio/issues/537)
   widths:
-    - 480
-    - 800
-    - 1400
+- 480
+- 800
+- 1400
   input_directories:
-    - assets/img/
+- assets/img/
   input_formats:
-    - ".jpg"
-    - ".jpeg"
-    - ".png"
-    - ".tiff"
-    - ".gif"
+- ".jpg"
+- ".jpeg"
+- ".png"
+- ".tiff"
+- ".gif"
   output_formats:
     webp: "-auto-orient -quality 85"
 
@@ -695,19 +685,19 @@ third_party_libraries:
 # -----------------------------------------------------------------------------
 
 jekyll_get_json:
-  - data: resume
+- data: resume
     json: assets/json/resume.json # it can also be an url
 
 jsonresume:
-  - basics
-  - work
-  - education
-  - publications
-  - projects
-  - volunteer
-  - awards
-  - certificates
-  - skills
-  - languages
-  - interests
-  - references
+- basics
+- work
+- education
+- publications
+- projects
+- volunteer
+- awards
+- certificates
+- skills
+- languages
+- interests
+- references
