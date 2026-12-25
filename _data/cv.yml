@@ -1,5 +1,5 @@
 cv:
-  name: Yuhyeon Song
+  name: Yu Hyeon Song
   label: Undergraduate Researcher · Physical AI Lab, SKU
   email: syh4779@sungkyul.ac.kr
   location: Anyang, KR
@@ -50,13 +50,13 @@ cv:
       - title: "Lying Persons First: Risk-Priority Selective Pose Estimation for Patrol Drone Videos"
         authors:
           - Sang Woo Youn*
-          - Yuhyeon Song*
+          - Yu Hyeon Song*
           - Seong Uk Kim*
           - Hyun Seong Kang*
           - Kyoung Ok Yang†
         publisher: KRoC 2027 (Under Review)
         releaseDate: 2027
-        summary: 'Sang Woo Youn\*, **Yuhyeon Song**\*, Seong Uk Kim\*, Hyun Seong Kang\*, Kyoung Ok Yang† (\*Co-first authors, †Corresponding author)'
+        summary: 'Sang Woo Youn\*, **Yu Hyeon Song**\*, Seong Uk Kim\*, Hyun Seong Kang\*, Kyoung Ok Yang† (\*Co-first authors, †Corresponding author)'
 
     Projects:
       - name: Risk-Priority Selective Pose Estimation for On-Device Patrol UAVs
