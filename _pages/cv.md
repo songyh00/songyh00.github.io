@@ -4,7 +4,7 @@ permalink: /cv/
 title: CV
 nav: true
 nav_order: 5
-# cv_pdf: /assets/pdf/cv.pdf # assets/pdf/에 실제 CV PDF를 올린 뒤 주석 해제하세요
+cv_pdf: /assets/pdf/cv.pdf
 cv_format: rendercv # options: rendercv, jsonresume
 description: Curriculum Vitae of Yuhyeon Song — Undergraduate Researcher at Physical AI Lab, SKU.
 toc:
@@ -32,6 +32,7 @@ cv:
         studyType: B.S. (Expected)
         start_date: 2026-03
         end_date: 2028-02
+        score: "4.33 / 4.5 (Current, through Year 3)"
         highlights:
           - Undergraduate Researcher at Physical AI Lab (Mar 2026 – Present)
           - Focusing on Computer Vision, On-Device AI, Autonomous Robotics, and 3D Perception
@@ -43,7 +44,7 @@ cv:
         start_date: 2021-03
         end_date: 2026-02
         highlights:
-          - Completed foundational coursework in programming, computer architecture, operating systems, and software engineering
+          - Completed project-based coursework in C, Java, databases, and web/application development
 
     Experience:
       - company: Physical AI Lab, SKU
@@ -79,22 +80,15 @@ cv:
         start_date: 2026-03
         end_date: present
 
-      - name: ME:ETA — AI-Assisted Group Meeting Place Recommendation App
-        summary: Collaborative team software project for group location recommendation.
-        highlights:
-          - Designed and implemented the AI recommendation module for selecting optimal meeting venues based on group member locations and preferences.
-        start_date: 2026
-        end_date: present
-
     Skills:
       - name: Programming Languages
-        keywords: "Python, C++"
+        keywords: "Python (Primary); C++, C, Java (Working Knowledge)"
       - name: AI & Computer Vision
         keywords: "PyTorch, ONNX Runtime, TensorRT, OpenCV, YOLO, RTMPose, ST-GCN++"
-      - name: Robotics & Embedded Systems
-        keywords: "ROS 2, NVIDIA Jetson Orin Nano, CUDA, PX4 / Pixhawk, RealSense RGB-D, Livox 3D LiDAR"
-      - name: Tools & Environments
-        keywords: "Linux, Git / GitHub, CVAT"
+      - name: Robotics & Hardware
+        keywords: "NVIDIA Jetson Orin Nano, ROS 2 (Integration), PX4 / Pixhawk, RealSense RGB-D, Livox 3D LiDAR"
+      - name: Tools & Databases
+        keywords: "Linux, Git / GitHub, SQL / Databases, CVAT"
 
     Interests:
       - name: Research Areas
