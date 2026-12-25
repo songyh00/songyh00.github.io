@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Undergraduate Researcher, Physical AI Lab · Sungkyul University
+subtitle: Undergraduate Researcher, Physical AI Lab in University
 
 profile:
   align: right
