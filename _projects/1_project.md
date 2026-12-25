@@ -36,7 +36,7 @@ A lab team project on onboard perception for autonomous public-safety patrol dro
 4. **Skeleton-Based Decision:** `RTMPose-s` → `ST-GCN++` (16-frame normalized keypoint sequence) with camera-compensated motion veto.
 
 <div class="mt-2 mb-3 mx-auto" style="max-width: 640px;">
-  {% include figure.liquid path="assets/img/projects/uav/pipeline_flow_kr.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Interim vision AI pipeline flow diagram" caption="Vision AI pipeline flow." %}
+  {% include figure.liquid path="assets/img/projects/uav/pipeline_flow.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Interim vision AI pipeline flow diagram" caption="Vision AI pipeline flow." %}
 </div>
 
 ### Quantitative Results (NVIDIA Jetson Orin Nano 8GB)
