@@ -15,11 +15,11 @@ As part of a collaborative lab team, implemented and benchmarked an onboard perc
 - **Companion Computer & Sensors:** NVIDIA Jetson Orin Nano 8GB, Intel RealSense D455 (RGB-D), Livox MID-360 (3D LiDAR), Optical Flow & Rangefinder
 - **Software & Deployment:** Python, C++, PyTorch, ONNX Runtime (CUDA EP), TensorRT, ROS 2, CVAT
 
-<div class="row mt-2 mb-3">
-  <div class="col-md-6" style="max-width: 380px;">
+<div class="row justify-content-center mt-2 mb-3">
+  <div class="col-md-6 mx-auto" style="max-width: 380px;">
     {% include figure.liquid path="assets/img/projects/uav/hardware_topdown.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Onboard hardware integration top-down view" caption="Source: QUAD (interim diagram; custom callout planned)." %}
   </div>
-  <div class="col-md-6 mt-3 mt-md-0" style="max-width: 380px;">
+  <div class="col-md-6 mx-auto mt-3 mt-md-0" style="max-width: 380px;">
     {% include figure.liquid path="assets/img/projects/uav/flight_test.png" class="img-fluid rounded z-depth-1" zoomable=true alt="QUAD Q650-V1 outdoor flight test" caption="PX4 Offboard flight validation." %}
   </div>
 </div>
@@ -30,7 +30,7 @@ As part of a collaborative lab team, implemented and benchmarked an onboard perc
 3. **Risk-Priority Scheduler (RPS):** Allocates top-down pose estimation budget ($K$ persons/frame) based on risk score rise ($\Delta v_i$), bounding-box aspect-ratio change ($r_i$), waiting time ($w_i$), and crowd density ($m_i$).
 4. **Skeleton-Based Decision:** `RTMPose-s` → `ST-GCN++` (16-frame normalized keypoint sequence) with camera-compensated motion veto.
 
-<div class="mt-2 mb-3" style="max-width: 640px;">
+<div class="mt-2 mb-3 mx-auto" style="max-width: 640px;">
   {% include figure.liquid path="assets/img/projects/uav/pipeline_flow_kr.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Interim vision AI pipeline flow diagram" caption="Vision AI pipeline flow." %}
 </div>
 
