@@ -1645,7 +1645,9 @@ site(3, -1, 20, () => {
   const G = new T.Group(); G.applyMatrix4(M); scene.add(G); P.G = G; const kM = M; M = new M4();
   const flat = (geo, c, o, y) => { const m = new T.Mesh(geo, new T.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, side: T.DoubleSide })); m.position.y = y; m.renderOrder = 2; G.add(m); return m; };
   P.cam = bake(() => { slab(.5, .95, .42, .1, 0, -.2, .3, C.white); box(.56, .1, 1.05, 0, .24, .34, C.navy, { edge: false }); cyl(.15, .15, .12, 12, 0, -.06, .8, C.ink, { rx: Math.PI / 2, edge: false }); ball(.05, .17, .12, .8, '#E2472B', { kind: 'glow' }); }, true); P.cam.position.copy(P.eye); P.cam.rotation.order = 'YXZ'; P.cam.scale.setScalar(1.35); G.add(P.cam);
-  P.N = 56; const fan = new T.BufferGeometry(); fan.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(P.N * 18), 3)); P.fan = flat(fan, '#2F6FD0', .2, 0); P.fan.frustumCulled = false;
+  P.N = 56; [P.fan, P.dark] = [['#2F6FD0', .2], ['#1B2233', .5]].map(([c, o]) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array((P.N + 8) * 18), 3)); const m = flat(g, c, o, 0); m.frustumCulled = false; return m; });
+  const rg = new T.ConeGeometry(.95, 2.7, 28, 1, true).rotateX(-Math.PI / 2).translate(0, -.06, 2.2), rz = rg.attributes.position; rg.setAttribute('color', new T.Float32BufferAttribute(Array.from({ length: rz.count }, (_, i) => [1, 1, 1, rz.getZ(i) < 1 ? 1 : 0]).flat(), 4));   // 렌즈에서 나와 옅어지는 빛
+  P.ray = new T.Mesh(rg, new T.MeshBasicMaterial({ vertexColors: true, color: '#5B93EA', transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide })); P.ray.renderOrder = 2; P.cam.add(P.ray);
   // 관절: [시작, 끝] 을 이은 막대
   const bones = (list, dots) => { const Q = [], add = g => { const n = g.index ? g.toNonIndexed() : g; Q.push(...n.attributes.position.array); }; for (const [a, b] of list) { const p = new V3(...a), d = new V3(...b).sub(p), l = d.length(), g = new T.CylinderGeometry(.03, .03, l, 5); g.applyMatrix4(new M4().compose(p.addScaledVector(d, .5), new T.Quaternion().setFromUnitVectors(new V3(0, 1, 0), d.normalize()), new V3(1, 1, 1))); add(g); } for (const p of dots) { const g = new T.IcosahedronGeometry(.065, 1); g.translate(...p); add(g); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(Q, 3)); const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: '#FFD15C', transparent: true, opacity: 0, depthTest: false, depthWrite: false })); m.renderOrder = 5; return m; };
   const stand = () => { const n = [0, 1.42, 0], h = [0, .78, 0], L = [[[0, 1.72, 0], n], [n, h]], K = [[0, 1.72, 0], n]; for (const s of [-1, 1]) { const S = [s * .23, 1.36, 0], E = [s * .32, 1.08, 0], W = [s * .36, .8, 0], H = [s * .13, .76, 0], N = [s * .13, .42, .02], A = [s * .13, .06, 0]; L.push([n, S], [S, E], [E, W], [h, H], [H, N], [N, A]); K.push(S, E, W, H, N, A); } return bones(L, K); };
@@ -1703,9 +1705,18 @@ function patrol(dt, s) {
   P.beam.material.color.lerpColors(beamGo, beamRed, hit); P.foot.material.color.copy(P.beam.material.color); P.beam.material.opacity = P.air * (p === 3 ? .09 : .17); P.foot.material.opacity = P.air * (p === 3 ? .11 : .2);
   // CCTV: 좌우로 도는 시야. 건물에 막히면 그 뒤는 비어 있다
   const { x: wx, z: wz, w: ww, d: wd } = P.wall, E = P.eye, yaw0 = .1 + Math.sin(now * .55) * .16, half = .74, far = 14; P.cctv = mix(P.cctv ?? 1, p === 0 ? 1 : p === 1 ? .3 : 0, K(4)); P.fan.visible = P.cctv > .02; P.fan.material.opacity = .24 * P.cctv; P.cam.rotation.set(.5, Math.PI / 2 - yaw0, 0);
+  P.ray.visible = P.dark.visible = P.fan.visible; P.ray.material.opacity = .5 * P.cctv; P.dark.material.opacity = .5 * P.cctv;
   if (P.fan.visible) {
-    const A = P.fan.geometry.attributes.position, end = a => { const cx = Math.cos(a), cz = Math.sin(a), x0 = (wx - ww / 2 - E.x) / cx, x1 = (wx + ww / 2 - E.x) / cx, z0 = (wz - wd / 2 - E.z) / cz, z1 = (wz + wd / 2 - E.z) / cz, a0 = Math.max(Math.min(x0, x1), Math.min(z0, z1)), a1 = Math.min(Math.max(x0, x1), Math.max(z0, z1)), r = a0 < a1 && a0 > 0 ? a0 : far; return [E.x + cx * r, .335, E.z + cz * r]; };
-    let q = end(yaw0 - half); for (let i = 0; i < P.N; i++) { const e = end(yaw0 - half + (i + 1) / P.N * half * 2), o = i * 6; A.setXYZ(o, E.x + .6, .335, E.z); A.setXYZ(o + 1, ...q); A.setXYZ(o + 2, ...e); A.setXYZ(o + 3, E.x + .5, E.y - .1, E.z); A.setXYZ(o + 4, ...q); A.setXYZ(o + 5, ...e); q = e; } A.needsUpdate = true;
+    // 바닥에만 그린다. 건물 모서리를 지나는 각도에서 정확히 나눠, 보이는 곳은 파랑, 가려진 곳은 어둡게
+    const x0 = wx - ww / 2 - E.x, x1 = wx + ww / 2 - E.x, z0 = wz - wd / 2 - E.z, z1 = wz + wd / 2 - E.z, lo = yaw0 - half, hi = yaw0 + half;
+    const cut = [[x0, z0], [x0, z1], [x1, z0], [x1, z1]].map(([x, z]) => Math.atan2(z, x)).filter(a => a > lo && a < hi), as = [...Array.from({ length: P.N + 1 }, (_, i) => lo + i / P.N * half * 2), ...cut].sort((a, b) => a - b);
+    const hitR = (c, s) => { const a = x0 / c, b = x1 / c, d = z0 / s, e = z1 / s, n = Math.max(Math.min(a, b), Math.min(d, e)), f = Math.min(Math.max(a, b), Math.max(d, e)); return [n, f]; };
+    const end = a => Math.min(far, Math.sin(a) > 0 ? (8.8 - E.z) / Math.sin(a) : far);   // 앞 간판을 넘지 않게
+    const F = P.fan.geometry.attributes.position, D = P.dark.geometry.attributes.position; let nf = 0, nd = 0;
+    const quad = (A, o, a, b, r0a, r0b, r1a, r1b) => { const v = (i, t, r) => A.setXYZ(o + i, E.x + Math.cos(t) * r, .335, E.z + Math.sin(t) * r); v(0, a, r0a); v(1, a, r1a); v(2, b, r1b); v(3, a, r0a); v(4, b, r1b); v(5, b, r0b); };
+    for (let i = 0; i + 1 < as.length; i++) { const a = as[i], b = as[i + 1]; if (b - a < 1e-6) continue; const m = (a + b) / 2, [n, f] = hitR(Math.cos(m), Math.sin(m));
+      if (n < f && n > 0) { const [na, fa] = hitR(Math.cos(a), Math.sin(a)), [nb, fb] = hitR(Math.cos(b), Math.sin(b)); quad(F, nf, a, b, .5, .5, na, nb); nf += 6; quad(D, nd, a, b, fa, fb, end(a), end(b)); nd += 6; } else { quad(F, nf, a, b, .5, .5, end(a), end(b)); nf += 6; } }
+    P.fan.geometry.setDrawRange(0, nf); P.dark.geometry.setDrawRange(0, nd); F.needsUpdate = D.needsUpdate = true;
   }
   { const e = p === 0 ? back(clamp((t - 1.1) / .45)) : hidden ? back(clamp((n - .8) / .4)) : 0; P.me = p === 0 || hidden ? e : (P.me || 0) * (1 - K(12)); P.miss.visible = P.me > .02; P.miss.scale.set(1.5 * P.me, 1.88 * P.me, 1); const b = Math.abs(Math.sin(now * 2.2)) * .12; if (p === 2) P.miss.position.set(d.position.x, d.position.y + .95, d.position.z); else P.miss.position.set(spot.x, 2.15 + b, spot.z); P.bl = p === 0 ? smooth(1.7, 2.1, t) : (P.bl || 0) * (1 - K(12)); P.blind.visible = P.bl > .02; P.blind.material.opacity = P.bl; P.blind.position.set(spot.x, 1.2, spot.z); }
   // 웨이포인트: 지나온 곳은 초록
@@ -1741,7 +1752,7 @@ const drawPlan = k => (g, w, h) => {
   g.lineWidth = .08; g.beginPath(); g.arc(-3.4, 4.5, 1.6, Math.PI, Math.PI * 1.5); g.stroke(); g.beginPath(); g.arc(1, 2.2, 1.7, Math.PI * 1.5, Math.PI * 2); g.stroke();
   g.restore();
 };
-const ROOM = { parts: [], p: 0, t: 0, fold: 0, go: 0, len0: 7, sp: -1 };
+const ROOM = { parts: [], p: 0, t: 0, fold: 0, go: 0, len0: 4.7, sp: -1 };
 const IN = 4.7, DOOR = 8.8, PACE = 1.75;                             // 집으로 출발하는 때, 현관에 닿는 때(초), 걷는 속도
 /* 관절이 있는 사람: 고민하는 자세와 걷는 자세를 섞는다 */
 function makeWalker(top) {
