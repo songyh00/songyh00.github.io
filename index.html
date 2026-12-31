@@ -186,7 +186,7 @@ html,.panel,.hud,.fields li,.btn,.pipe li{transition:background-color .9s,color 
 .night .map .m-body{fill:#FFFDF6;stroke:#0E1530}.night .map .m-glass{stroke:#0E1530}.night .map .m-wheel,.night .map .m-puck{fill:#0E1530}.night .map .m-beam{opacity:.6}
 .night #tags span{background:#0F7A56!important}.night .shot{filter:brightness(.86)}
 .night-btn{display:inline-flex!important;align-items:center;gap:6px}.night-btn svg{width:16px;height:16px;fill:currentColor}
-.night-btn .sun,.night .night-btn .moon{display:none}.night .night-btn .sun{display:block}
+.night-btn .moon,.night .night-btn .sun{display:none}.night .night-btn .moon{display:block}
 
 
 /* ── v2: 요약 글씨, 상세 화면 ── */
@@ -279,7 +279,7 @@ table.words td,table.words th{text-align:left}table.words td:last-child{font-wei
 .ctrl{position:fixed;z-index:6;left:20px;top:18px;display:flex;gap:6px}
 .ctrl button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border:0;border-radius:18px;background:rgb(var(--card)/.38);color:var(--ink);font:600 13.5px/1 var(--body);cursor:pointer;transition:background-color .2s,color .9s}
 .ctrl button:hover{background:rgb(var(--card)/.86)}
-.ctrl svg{width:15px;height:15px;fill:currentColor}.ctrl .pl,.still .ctrl .pa{display:none}.still .ctrl .pl{display:block}
+.ctrl svg{width:15px;height:15px;fill:currentColor}.ctrl .pa,.still .ctrl .pl{display:none}.still .ctrl .pa{display:block}
 @media (min-width:901px){
   .js .hud,.js .moving .hud,.js.moving .hud{background:none;border:0;padding:0;width:250px;left:20px;top:calc(50% + 20px);pointer-events:none}
   .hud::before{content:"";position:absolute;z-index:-1;inset:-60vh -70px -60vh -20px;background:linear-gradient(to right,color-mix(in srgb,var(--sky) 90%,transparent),color-mix(in srgb,var(--sky) 74%,transparent) 48%,transparent)}
@@ -315,8 +315,8 @@ table.words td,table.words th{text-align:left}table.words td:last-child{font-wei
 <div id="veil" aria-hidden="true"></div>
 
 <div class="ctrl" role="group" aria-label="화면 설정">
-    <button type="button" class="night-btn" id="night" aria-pressed="false" aria-label="밤 모드"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.8 12.6A7.4 7.4 0 0 1 7.4 3.2a7.4 7.4 0 1 0 9.4 9.4Z"/></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M9 0h2v4H9zM9 16h2v4H9zM0 9h4v2H0zM16 9h4v2h-4zM2.2 3.6l1.4-1.4 2.8 2.8L5 6.4zM13.6 15l1.4-1.4 2.8 2.8-1.4 1.4zM2.2 16.4 5 13.6 6.4 15l-2.8 2.8zM13.6 5l2.8-2.8 1.4 1.4L15 6.4z"/></svg><span>밤</span></button>
-  <button type="button" class="toggle"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M5 3h3.6v14H5zM11.4 3H15v14h-3.6z"/><path class="pl" d="M5.5 2.8 16.5 10 5.5 17.2Z"/></svg><span>움직임 끄기</span></button>
+    <button type="button" class="night-btn" id="night" aria-pressed="false" aria-label="밤 모드"><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.8 12.6A7.4 7.4 0 0 1 7.4 3.2a7.4 7.4 0 1 0 9.4 9.4Z"/></svg><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M9 0h2v4H9zM9 16h2v4H9zM0 9h4v2H0zM16 9h4v2h-4zM2.2 3.6l1.4-1.4 2.8 2.8L5 6.4zM13.6 15l1.4-1.4 2.8 2.8-1.4 1.4zM2.2 16.4 5 13.6 6.4 15l-2.8 2.8zM13.6 5l2.8-2.8 1.4 1.4L15 6.4z"/></svg><span>낮 모드</span></button>
+  <button type="button" class="toggle"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M5 3h3.6v14H5zM11.4 3H15v14h-3.6z"/><path class="pl" d="M5.5 2.8 16.5 10 5.5 17.2Z"/></svg><span>움직임 켜짐</span></button>
 </div>
 
 <nav class="hud" aria-label="스테이션 이동">
@@ -448,7 +448,7 @@ table.words td,table.words th{text-align:left}table.words td:last-child{font-wei
     <p class="mail"><a href="mailto:songyhyh00@gmail.com">songyhyh00@gmail.com</a></p>
     <p class="cta"><a class="btn line" href="https://github.com/songyh00">GitHub</a><a class="btn line" href="https://songyh00.github.io/research/">연구 홈페이지</a></p>
     <p class="cv"><a href="https://songyh00.github.io/research/assets/pdf/cv.pdf">영문 CV (PDF)</a></p>
-    <p class="end"><button type="button" class="toggle">움직임 끄기</button></p>
+    <p class="end"><button type="button" class="toggle">움직임 켜짐</button></p>
   </div>
 </section>
 </main>
@@ -1031,30 +1031,29 @@ function type() {
   if (!del && ci === w.length) { del = true; wait = 1900; } else if (del && !ci) { del = false; wi = (wi + 1) % WORDS.length; wait = 260; } else ci += del ? -1 : 1;
   timer = setTimeout(type, wait);
 }
-const mqStill = matchMedia('(prefers-reduced-motion: reduce)');
 function setStill(v) {
   D.still = v; root.classList.toggle('still', v);
-  $$('.toggle').forEach(b => { ($('span', b) || b).textContent = v ? '움직임 켜기' : '움직임 끄기'; });
+  $$('.toggle').forEach(b => { ($('span', b) || b).textContent = v ? '움직임 꺼짐' : '움직임 켜짐'; b.setAttribute('aria-pressed', !v); b.setAttribute('aria-label', '움직임'); b.title = v ? '누르면 다시 움직입니다' : '누르면 움직임을 멈춥니다'; });   // 버튼에는 지금 상태를 적는다
   if (v) root.classList.add('found');
   clearTimeout(timer); if (v) typed.textContent = WORDS.join(', '); else { wi = 0; ci = 11; del = true; typed.textContent = WORDS[0]; timer = setTimeout(type, 2000); }
   if (v && trip) { cancelAnimationFrame(raf2); arrive(trip.to); }
   wake();
 }
-$$('.toggle').forEach(b => b.addEventListener('click', () => setStill(!D.still)));
+$$('.toggle').forEach(b => b.addEventListener('click', () => { setStill(!D.still); try { localStorage.setItem('drive-motion', D.still ? 'off' : 'on'); } catch {} }));   // 직접 끈 사람은 다음에도 멈춘 채로 시작한다
 /* 낮과 밤: 마지막 선택을 이 브라우저에 기억한다 */
 const nightBtn = $('#night');
 function setNight(v) {
-  D.night = v; root.classList.toggle('night', v); nightBtn.setAttribute('aria-pressed', v); $('span', nightBtn).textContent = v ? '낮' : '밤';
+  D.night = v; root.classList.toggle('night', v); nightBtn.setAttribute('aria-pressed', v); $('span', nightBtn).textContent = v ? '밤 모드' : '낮 모드'; nightBtn.title = v ? '누르면 낮으로 바뀝니다' : '누르면 밤으로 바뀝니다';
   $('meta[name="theme-color"]').content = v ? '#1A2342' : '#F4EBDA';
   wake();
 }
 nightBtn.addEventListener('click', () => { setNight(!D.night); try { localStorage.setItem('drive-mode', D.night ? 'night' : 'day'); } catch {} });   // 직접 고른 것만 기억한다. 처음에는 밤으로 시작한다
-mqStill.addEventListener('change', e => setStill(e.matches));
 addEventListener('resize', () => { buildMap(); panels.forEach(more); wake(); });
 function endSense() { root.classList.add('found'); }          // 소개 정보를 한 줄씩 펼친다
 const h0 = sections.findIndex(s => '#' + s.id === location.hash);
 if (h0 > 0) { here = h0; D.goal = D.s = ST[h0]; }
-buildMap(); setStill(mqStill.matches); setNight(root.classList.contains('night')); booted = true;
+buildMap(); { let off = false; try { off = localStorage.getItem('drive-motion') === 'off'; } catch {} setStill(off); }   // OS의 동작 줄이기와 관계없이 움직이는 상태로 시작한다
+ setNight(root.classList.contains('night')); booted = true;
 
 /* ═════════ 5. 3D 월드 ═════════ */
 try { world(await import('three')); }
