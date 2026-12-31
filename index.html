@@ -246,7 +246,7 @@ table.words td,table.words th{text-align:left}table.words td:last-child{font-wei
 .found-list{margin:24px 0 6px;border-left:4px solid var(--go);padding-left:20px}
 .found-list div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:7px 0;font-size:clamp(16.5px,1.28vw,19px);line-height:1.5;word-break:keep-all}
 .found-list dt{color:var(--go-ink);font-weight:600}
-.js .found-list div{opacity:0;transform:translateX(-26px)}.js.found .found-list div{opacity:1;transform:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*.24s)}
+.js .found-list div{opacity:0;transform:translateX(-26px)}.js.found .found-list div{opacity:1;transform:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*.13s)}
 .found-list div:nth-child(1){--i:0}.found-list div:nth-child(2){--i:1}.found-list div:nth-child(3){--i:2}.found-list div:nth-child(4){--i:3}.found-list div:nth-child(5){--i:4}.found-list div:nth-child(6){--i:5}
 .still .found-list div{transition:none!important}
 .quick{margin:0}.js .quick{display:inline-flex;gap:20px;margin:20px 0 0 24px;vertical-align:middle}.quick a{color:var(--ink);font-weight:600;font-size:16.5px;text-decoration:underline;text-decoration-color:var(--go);text-decoration-thickness:2px;text-underline-offset:.35em;padding:8px 0;margin-right:0}html:not(.js) .quick a{margin-right:16px}.quick a:hover{color:var(--go-ink)}.js #welcome .go{vertical-align:middle}
@@ -2207,7 +2207,7 @@ const happy = bake(() => {
 // 처음과 끝을 잇는 드론. 출발지에서는 날아와 나를 찾아 소개하고, 도착지에서는 머리 위를 맴돈다. 떠날 때는 앞서 멀리 날아간다
 const makeFly = (at0, o) => { const Q = { on: 0, u: 0, d: makeDrone(.6), pos: new V3(), old: new V3(), vel: new V3(), P: [0, 1, 2, 3].map(() => new V3()), yaw: 0, tilt: 0, roll: 0, box: new T.Group(), ...o }; Q.box.applyMatrix4(frame(at0)); scene.add(Q.box); Q.box.add(Q.d); Q.d.rotation.order = 'YXZ'; Q.d.visible = false; return Q; };
 const FLY = makeFly(S1, { come: [[-24, 19, -52], [-9, 15, -20], [5, 9.5, -1]], leave: [[-1, 13, -11], [-2, 21, -95]], lift: 3.6, inT: 3.4, outT: 1.9, spot: (now, p) => { const w = now * 1.15; p.set(-2.9 + Math.cos(w) * 1.75, 4.75 + Math.sin(now * 1.9) * .16, 2.1 + Math.sin(w) * 1.15); } });
-const FLY0 = makeFly(S0, { come: [[-34, 16.5, 9], [-13, 12, 2], [1.5, 6.6, -.6]], leave: [[.5, 12, -24], [3, 34, -150]], lift: 2.4, inT: 2.3, outT: 3.6, lead: 1, look: new V3(1.9, 1.7, -4.3), spot: (now, p) => p.set(3 + Math.sin(now * .8) * .16, 4.15 + Math.sin(now * 1.7) * .1, -2.15 + Math.cos(now * .63) * .18) });
+const FLY0 = makeFly(S0, { come: [[-34, 16.5, 9], [-13, 12, 2], [1.5, 6.6, -.6]], leave: [[.5, 12, -24], [3, 34, -150]], lift: 2.4, inT: 1.7, outT: 3.6, lead: 1, look: new V3(1.9, 1.7, -4.3), spot: (now, p) => p.set(3 + Math.sin(now * .8) * .16, 4.15 + Math.sin(now * 1.7) * .1, -2.15 + Math.cos(now * .63) * .18) });
 function flight(Q, dt, off, there) {
   const now = D.still ? .9 : time, P = Q.P;
   if (off > 170) { Q.on = 0; Q.d.visible = false; return; }
@@ -2323,7 +2323,7 @@ function daylight(dt) {
 
 /* ── 01. 날아온 드론이 나를 탐지한다 ──
    음수 드론이 날아오는 동안은 사람 모습 → .2 빛이 닿으면 머리부터 LiDAR 점으로 → .7 person 발견 → 관절 읽기 → 2.5 이름을 알아봄, 발끝부터 다시 사람으로 → 소개가 한 줄씩 */
-const HERO = { t: -1.7, a: 0, stand: new V3(1.9, .06, -4.3), size: .7 };
+const HERO = { t: -1.2, a: 0, stand: new V3(1.9, .06, -4.3), size: .7 };
 const pal2x = []; guide.a.root.traverse(o => { if (o.material) pal2x.push(o.material); });
 const veilU = { uY: { value: 99 }, uDot: { value: new T.Color() } };           // uY보다 높은 곳은 LiDAR 점으로만 그린다
 function patchSense(mt) {
@@ -2353,9 +2353,9 @@ function hero(dt, s, k) {
   carLight.position.set(3.4, 3.6, 3.2);                              // 도착지에서 옮겨 둔 조명을 제자리로
   if (off < .5) HERO.in = true; else if (!HERO.in && Math.max(haze, D.fog) > .05) HERO.fog = true;      // 안개를 지나 도착하면 탐지부터, 차로 달려 돌아오면 내리는 동작부터
   const hop = !HERO.in && HERO.fog ? 0 : smooth(.5, 7.5, off);   // .5 안쪽은 0: 멈추기 직전에 뛰는 동작이 켜지지 않게
-  HERO.t = D.still ? 9 : off < .5 ? HERO.t + dt : hop > 0 ? Math.max(HERO.t, 3.5) : HERO.t;   // 기다리지 않고 출발하면 바로 알아본 것으로 친다
+  HERO.t = D.still ? 9 : off < .5 ? HERO.t + dt * (HERO.t > 1.05 && HERO.t < 2.35 ? 2.2 : 1) : hop > 0 ? Math.max(HERO.t, 3.5) : HERO.t;   // 기다리지 않고 출발하면 바로 알아본 것으로 친다
   const t = HERO.t; HERO.a = (1 - smooth(0, .9, off)) * smooth(.9, 1, k);
-  if (t > 2.5 && !root.classList.contains('found')) endSense();
+  if (t > .85 && !root.classList.contains('found')) endSense();
   if (r.parent !== stand) stand.add(r); r.visible = hop < .97;
   // 출발하면 폴짝 뛰어 차에 탄다
   seat.set(0, 1.5, .3).applyQuaternion(car.quaternion).add(car.position); stand.worldToLocal(seat); r.position.lerpVectors(HERO.stand, seat, hop); r.position.y += Math.sin(hop * Math.PI) * 1.7; r.scale.setScalar(HERO.size * mix(1, .28, smooth(.45, 1, hop)));
@@ -2364,7 +2364,7 @@ function hero(dt, s, k) {
   // 상자, 훑는 면, 시야
   const on = HERO.a * smooth(.55, .85, t), e = clamp((t - .55) / .4), pop = e >= 1 ? 1 : 1 + 2.2 * (e - 1) ** 3 + 1.2 * (e - 1) ** 2, seen = smooth(2.2, 2.6, t);
   heroBox.material.opacity = on; heroBox.visible = on > .01; heroBox.position.copy(HERO.stand); heroBox.rotation.y = r.rotation.y; heroBox.scale.setScalar(Math.max(.01, mix(1.5, 1, pop)));
-  const sw = .5 - .5 * Math.cos(clamp((t - 1) / 1.4) * Math.PI * 2); heroScan.position.copy(HERO.stand); heroScan.position.y += sw * 4 + .05; heroScan.rotation.y = r.rotation.y; heroScan.material.opacity = .42 * HERO.a * smooth(.95, 1.1, t) * (1 - smooth(2.3, 2.45, t)); heroScan.visible = heroScan.material.opacity > .01;
+  const sw = .5 - .5 * Math.cos(clamp((t - 1) / 1.4) * Math.PI * 2); heroScan.position.copy(HERO.stand); heroScan.position.y += sw * 4 + .05; heroScan.rotation.y = r.rotation.y; heroScan.visible = false;      // 훑는 것은 두 번뿐: 내려오며 점으로, 올라가며 사람으로
   seat.copy(FLY0.pos); seat.y -= .16; const here0 = FLY0.on === 1 ? smooth(.72, .92, FLY0.u) : 0; hv.copy(HERO.stand); hv.y = 1.75; hv.sub(seat); const len = hv.length(); heroBeam.position.copy(seat); heroBeam.scale.set(1.75, len, 1.75); heroBeam.quaternion.setFromUnitVectors(new V3(0, -1, 0), hv.normalize()); heroBeam.material.opacity = HERO.a * here0 * smooth(.2, .6, t) * mix(.2, .11, seen); heroBeam.visible = heroBeam.material.opacity > .01;
   // 알아보면 발끝부터 머리까지 색이 차오른다
   const melt = smooth(.2, .85, t), fill = smooth(2.5, 3.4, t); veilU.uY.value = t < .2 || t > 3.45 || hop > .02 ? 99 : t < 1 ? mix(4.2, -.2, melt) : mix(-.2, 4.2, fill); veilU.uDot.value.set(dark > .5 ? '#5CF0BC' : '#078A5E').convertLinearToSRGB();
@@ -2382,7 +2382,7 @@ function sense() {
   let x0 = 1e9, x1 = -1e9, y0 = 1e9; const b = heroBox.userData; for (const x of [-1, 1]) for (const y of [0, 1]) for (const z of [-1, 1]) { hv.set(x * b.w / 2, y * b.h, z * b.d / 2).applyMatrix4(heroBox.matrixWorld); const q = toScreen(hv); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); }
   who.textContent !== (t > 2.5 ? 'Yu Hyeon Song' : 'person') && (who.textContent = t > 2.5 ? 'Yu Hyeon Song' : 'person'); who.style.transform = `translate(${x0.toFixed(1)}px,${(y0 - 6).toFixed(1)}px) translateY(-100%)`;
   if (frames % 12 === 0 || !HERO.to || D.still) { const q = $('#found').getBoundingClientRect(); HERO.to = { x: q.left, y: q.top, h: q.height }; }
-  const u = narrow.matches ? 0 : smooth(2.55, 3, t), X = HERO.to.x, Y = clamp(y0 + 60, HERO.to.y + 14, HERO.to.y + HERO.to.h - 14), sx = x1 + 4, sy = y0 + 60, mx = (sx + X) / 2;
+  const u = narrow.matches ? 0 : smooth(.85, 1.3, t), X = HERO.to.x, Y = clamp(y0 + 60, HERO.to.y + 14, HERO.to.y + HERO.to.h - 14), sx = x1 + 4, sy = y0 + 60, mx = (sx + X) / 2;
   leadEl.style.opacity = u > 0 && X > sx + 12 ? 1 : 0; leadEl.setAttribute('d', `M${sx} ${sy}H${mx}V${Y}H${X}`); leadEl.setAttribute('pathLength', 1); leadEl.style.strokeDasharray = `${u} 1`;
 }
 
@@ -2413,7 +2413,7 @@ function stage(dt, i, k) {
   signs.forEach(([n, g, y]) => { g.position.y = y - (n === D.openAt ? 1.7 * smooth(0, .7, zoom) : 0); });
   // 출발지에서는 차가 나를 탐지한다
   if (i === 0 && !D.open && zoom === 0 && k > .02) { hero(dt, D.s, k); return; }
-  HERO.a = 0; heroBox.visible = heroScan.visible = heroBeam.visible = false; if (Math.abs(D.s - S0) > 45) { HERO.t = -1.7; HERO.in = HERO.fog = false; } veilU.uY.value = 99;
+  HERO.a = 0; heroBox.visible = heroScan.visible = heroBeam.visible = false; if (Math.abs(D.s - S0) > 45) { HERO.t = -1.2; HERO.in = HERO.fog = false; } veilU.uY.value = 99;
   if (UT.car !== 1) { UT.car = 1; painted = -1; }
   if (carLight) carLight.position.set(3.4, 3.6, 3.2);
   // 도착지에서는 아치 옆에서 손을 흔든다
